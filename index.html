@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روانشناسی رستگار</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --grad-start: #66bb6a;
+            --grad-end: #1b5e20;
+            --primary-color: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-bg: #e8f5e9;
+            --text-color: #333333;
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --light-box-bg: #fafafa;
+            --border-color: #e0e0e0;
+            --muted-color: #666666;
+        }
+        html.dark-mode {
+            --primary-bg: #0b2e20;
+            --text-color: #e8f5e9;
+            --bg-color: #000000;
+            --card-bg: #0a0a0a;
+            --light-box-bg: #111111;
+            --border-color: #1f3d2b;
+            --muted-color: #b0bec5;
+        }
+        body.theme-green  { --grad-start: #66bb6a; --grad-end: #1b5e20; --primary-color: #2e7d32; --primary-light: #4caf50; }
+        body.theme-blue   { --grad-start: #64b5f6; --grad-end: #1565c0; --primary-color: #1565c0; --primary-light: #64b5f6; }
+        body.theme-orange { --grad-start: #ffb74d; --grad-end: #e65100; --primary-color: #ef6c00; --primary-light: #ffb74d; --primary-bg: #fff3e0; }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        html, body { background-color: var(--bg-color); color: var(--text-color); }
+        body { line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; transition: background-color 0.25s, color 0.25s; padding-bottom: 2rem; }
+
+        header { width: 100%; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-align: center; padding: 3.5rem 1rem 3rem 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); position: relative; transition: background 0.3s; }
+        header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: 1px; }
+        header p { font-size: 1.05rem; opacity: 0.9; margin-top: 0.7rem; }
+        header .slogan { font-size: 1rem; opacity: 0.95; margin-top: 1rem; font-weight: 600; line-height: 1.9; }
+        header .slogan .highlight { background: rgba(255,255,255,0.18); padding: 0.15rem 0.6rem; border-radius: 8px; display: inline-block; margin-top: 0.3rem; }
+
+        .theme-toggle-header { position: absolute; top: 1.2rem; left: 1.2rem; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.4); color: white; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; backdrop-filter: blur(6px); }
+        .theme-toggle-header:hover { background: rgba(255,255,255,0.35); transform: scale(1.08); }
+
+        .top-bar { width: 100%; max-width: 900px; margin: 1.5rem auto 0 auto; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 1rem; }
+        .color-picker { display: flex; gap: 8px; align-items: center; background: var(--light-box-bg); border: 1px solid var(--border-color); padding: 0.35rem 0.75rem; border-radius: 50px; }
+        .color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; }
+        .color-dot:hover { transform: scale(1.15); }
+        .color-dot.active { border-color: var(--text-color); transform: scale(1.2); }
+        .color-dot.green  { background: linear-gradient(135deg, #66bb6a, #1b5e20); }
+        .color-dot.blue   { background: linear-gradient(135deg, #64b5f6, #1565c0); }
+        .color-dot.orange { background: linear-gradient(135deg, #ffb74d, #e65100); }
+
+        .container { width: 100%; max-width: 900px; padding: 2.5rem 1rem 3rem 1rem; }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2.5rem; }
+        .tab-btn { background-color: var(--light-box-bg); color: var(--text-color); border: 2px solid var(--border-color); padding: 0.7rem 1.4rem; border-radius: 50px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.3s ease; font-family: 'Vazirmatn', sans-serif; }
+        .tab-btn:hover { background-color: var(--primary-bg); color: var(--primary-color); border-color: var(--primary-light); }
+        .tab-btn.active { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border-color: transparent; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transform: translateY(-2px); }
+
+        .tab-content { display: none; background-color: var(--card-bg); border: 2px solid var(--primary-bg); border-radius: 20px; padding: 2.5rem; box-shadow: 0 8px 25px rgba(0,0,0,0.08); animation: fadeIn 0.4s ease-in-out; transition: background-color 0.25s, border-color 0.25s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .content-title { color: var(--primary-color); font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; border-bottom: 3px solid var(--primary-bg); padding-bottom: 0.8rem; display: inline-block; }
+
+        .podcast-item { display: flex; gap: 1.2rem; align-items: center; background: var(--light-box-bg); padding: 1.2rem; border-radius: 14px; margin-bottom: 1.2rem; border-right: 4px solid var(--primary-light); transition: transform 0.25s; }
+        .podcast-item:hover { transform: translateX(-3px); }
+        .podcast-item .icon { font-size: 2.2rem; flex-shrink: 0; }
+        .podcast-item .info { flex: 1; min-width: 0; }
+        .podcast-item .info strong { display: block; color: var(--primary-color); margin-bottom: 0.7rem; font-size: 1.05rem; }
+        .podcast-item audio { width: 100%; height: 38px; border-radius: 8px; }
+
+        .quiz-item { background: var(--light-box-bg); padding: 1.2rem; border-radius: 14px; margin-bottom: 1.2rem; border-right: 4px solid var(--primary-light); }
+        .quiz-item .q { font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.9; }
+        .quiz-item .opt { display: block; background: var(--card-bg); padding: 0.8rem 1.1rem; border-radius: 8px; margin-bottom: 0.6rem; cursor: pointer; font-size: 0.95rem; border: 2px solid transparent; transition: 0.2s; }
+        .quiz-item .opt:hover { border-color: var(--primary-light); transform: translateX(-3px); }
+        .quiz-item .opt.correct { background: var(--primary-bg); border-color: var(--primary-color); color: var(--primary-color); font-weight: 700; }
+        .quiz-item .opt.wrong { background: #ffe0e3; border-color: #ff4757; color: #b00; }
+        .quiz-item .answer { font-size: 0.9rem; color: var(--primary-color); margin-top: 1rem; padding: 0.6rem 1rem; background: var(--primary-bg); border-radius: 8px; font-weight: 700; display: none; }
+
+        .essay-item { background: var(--light-box-bg); padding: 1.2rem; border-radius: 14px; margin-bottom: 1.2rem; border-right: 4px solid var(--primary-light); }
+        .essay-item .q { font-weight: 700; color: var(--primary-color); font-size: 1.05rem; line-height: 1.9; }
+        .essay-item .a { margin-top: 1rem; padding: 1rem; background: var(--card-bg); border-radius: 8px; border-right: 3px solid var(--primary-color); font-size: 0.95rem; line-height: 2; display: none; }
+        .essay-item .toggle-ans { margin-top: 0.8rem; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; padding: 0.5rem 1.1rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 700; font-family: 'Vazirmatn', sans-serif; transition: transform 0.2s; }
+        .essay-item .toggle-ans:hover { transform: translateY(-2px); }
+
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.2rem; }
+        .img-wrap { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1/1; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .img-wrap:hover img { transform: scale(1.08); }
+        .img-wrap .del-btn { position: absolute; top: 8px; left: 8px; z-index: 2; }
+
+        .pdf-item { display: flex; gap: 1rem; align-items: center; background: var(--light-box-bg); padding: 1.1rem 1.2rem; border-radius: 14px; margin-bottom: 1rem; border-right: 4px solid var(--primary-light); transition: transform 0.25s; }
+        .pdf-item:hover { transform: translateX(-3px); }
+        .pdf-item .icon { font-size: 2rem; flex-shrink: 0; }
+        .pdf-item .info { flex: 1; min-width: 0; }
+        .pdf-item .info strong { display: block; color: var(--primary-color); margin-bottom: 0.6rem; font-size: 1.05rem; }
+        .pdf-item .info .pdf-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .pdf-item .info a { display: inline-block; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-decoration: none; padding: 0.45rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; transition: transform 0.2s; }
+        .pdf-item .info a:hover { transform: translateY(-2px); }
+
+        body:not(.admin-mode) .admin-only { display: none !important; }
+        body.admin-mode .admin-only { display: inline-flex; }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+            color: white; border: none; border-radius: 12px;
+            padding: 0.75rem 1.5rem; cursor: pointer;
+            font-size: 0.95rem; font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: 0.25s; margin-bottom: 1.5rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+
+        .admin-form {
+            background: linear-gradient(135deg, var(--primary-bg), var(--light-box-bg));
+            border: 2px dashed var(--primary-light);
+            padding: 1.8rem;
+            border-radius: 16px;
+            margin-bottom: 1.8rem;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        body:not(.admin-mode) .admin-form { display: none !important; }
+        .admin-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary-light), transparent 60%);
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        .admin-form.show { display: block; animation: fadeIn 0.3s ease-in-out; }
+        .admin-form label {
+            font-size: 0.9rem; color: var(--primary-color);
+            font-weight: 700; display: block;
+            margin: 1rem 0 0.5rem;
+            position: relative; z-index: 1;
+        }
+        .admin-form label:first-child { margin-top: 0; }
+        .admin-form input[type="text"],
+        .admin-form textarea {
+            width: 100%; padding: 0.85rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Vazirmatn', sans-serif;
+            outline: none;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: 0.2s;
+            position: relative; z-index: 1;
+        }
+        .admin-form input[type="text"]:focus,
+        .admin-form textarea:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(76,175,80,0.15);
+        }
+
+        .file-drop {
+            display: block;
+            position: relative; z-index: 1;
+            background: var(--card-bg);
+            border: 2px dashed var(--primary-light);
+            border-radius: 12px;
+            padding: 1.4rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-top: 0.3rem;
+        }
+        .file-drop:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .file-drop input[type="file"] { display: none; }
+        .file-drop .file-icon { font-size: 2.4rem; display: block; margin-bottom: 0.4rem; }
+        .file-drop .file-text { color: var(--primary-color); font-weight: 700; font-size: 0.95rem; }
+        .file-drop .file-sub { color: var(--muted-color); font-size: 0.8rem; margin-top: 0.3rem; }
+        .file-drop.has-file { background: var(--primary-bg); border-style: solid; border-color: var(--primary-color); }
+        .file-drop .file-name {
+            font-size: 0.85rem; color: var(--primary-color);
+            font-weight: 700; margin-top: 0.5rem;
+            display: none;
+            word-break: break-all;
+        }
+        .file-drop.has-file .file-name { display: block; }
+        .file-drop.has-file .file-text { display: none; }
+
+        .admin-form .save-btn {
+            margin-top: 1.2rem;
+            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+            color: white; border: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.25s;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative; z-index: 1;
+        }
+        .admin-form .save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+
+        .del-btn { background: linear-gradient(135deg, #ff4757, #e0313f); color: white; border: none; border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer; font-size: 0.85rem; font-weight: 700; font-family: 'Vazirmatn', sans-serif; margin-right: 0.5rem; transition: transform 0.2s; }
+        .del-btn:hover { transform: translateY(-2px); }
+        .empty-msg { text-align: center; color: var(--muted-color); padding: 2.5rem; font-size: 0.95rem; }
+
+        .login-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
+        .login-overlay.open { display: flex; }
+        .login-box { background: var(--card-bg); border-radius: 16px; padding: 2rem; max-width: 350px; width: 100%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .login-box h3 { color: var(--primary-color); margin-bottom: 1.2rem; }
+        .login-box input { width: 100%; padding: 0.9rem; border: 1.5px solid var(--border-color); border-radius: 8px; margin-bottom: 1.2rem; text-align: center; font-size: 1.1rem; font-family: 'Vazirmatn', sans-serif; outline: none; background: var(--card-bg); color: var(--text-color); }
+        .login-box button { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; padding: 0.9rem; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 700; font-family: 'Vazirmatn', sans-serif; font-size: 1rem; }
+        .login-box .close { background: #999; margin-top: 0.6rem; }
+
+        .admin-trigger { position: fixed; bottom: 15px; left: 15px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-color); color: white; border: none; cursor: pointer; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0.35; transition: opacity 0.3s; z-index: 50; }
+        .admin-trigger:hover { opacity: 1; }
+
+        footer {
+            width: 100%;
+            margin-top: 3rem;
+            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+        }
+        footer h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 1.2rem; }
+        footer .contact-line { font-size: 1rem; font-weight: 600; line-height: 2.2; }
+        footer .contact-line a {
+            color: white; text-decoration: none;
+            background: rgba(255,255,255,0.18);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: 0.3rem 0;
+            transition: 0.25s;
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        footer .contact-line a:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+        footer .phone { font-family: 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: embed; display: inline-block; }
+
+        @media (max-width: 600px) {
+            .tab-btn { font-size: 0.85rem; padding: 0.55rem 1rem; }
+            header h1 { font-size: 1.7rem; }
+            header .slogan { font-size: 0.9rem; }
+            .tab-content { padding: 1.5rem; }
+            .content-title { font-size: 1.25rem; }
+            .color-dot { width: 22px; height: 22px; }
+            .podcast-item { flex-wrap: wrap; }
+            .podcast-item audio { width: 100%; }
+            .theme-toggle-header { width: 38px; height: 38px; font-size: 1.05rem; top: 0.8rem; left: 0.8rem; }
+            footer h3 { font-size: 1.1rem; }
+            footer .contact-line { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body class="theme-green">
+    <header>
+        <button class="theme-toggle-header" id="themeToggle" title="تغییر حالت روز/شب">🌙</button>
+        <h1>روانشناسی رستگار</h1>
+        <p>همراه شما در مسیر</p>
+        <p class="slogan"><span class="highlight">«رشد سالم امروز، آینده روشن فرداست»</span></p>
+    </header>
+
+    <div class="top-bar">
+        <div class="color-picker" title="انتخاب رنگ تم">
+            <span class="color-dot green active" data-color="green"></span>
+            <span class="color-dot blue" data-color="blue"></span>
+            <span class="color-dot orange" data-color="orange"></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'tabPodcast')">🎧 پادکست‌ها</button>
+            <button class="tab-btn" onclick="openTab(event, 'tabQuiz')">📝 سوالات تستی</button>
+            <button class="tab-btn" onclick="openTab(event, 'tabEssay')">✍️ سوالات تشریحی</button>
+            <button class="tab-btn" onclick="openTab(event, 'tabServices')">🎁 خدمات رایگان</button>
+        </div>
+
+        <div id="tabPodcast" class="tab-content active">
+            <h2 class="content-title">🎧 پادکست‌ها</h2>
+            <button class="add-btn admin-only" onclick="toggleForm('podcastForm')">➕ افزودن پادکست</button>
+            <div class="admin-form" id="podcastForm">
+                <label>📝 عنوان پادکست</label>
+                <input type="text" id="podcastTitle" placeholder="مثلاً: آرامش در لحظه حال">
+                <label>🎵 فایل صوتی از گوشی خودت انتخاب کن</label>
+                <label class="file-drop" id="podcastDrop">
+                    <input type="file" id="podcastFile" accept="audio/*" onchange="showFileName(this, 'podcastDrop')">
+                    <span class="file-icon">🎧</span>
+                    <span class="file-text">برای انتخاب فایل کلیک کن</span>
+                    <span class="file-sub">MP3، WAV، M4A و ...</span>
+                    <span class="file-name"></span>
+                </label>
+                <button class="save-btn" onclick="addPodcast()">💾 ذخیره پادکست</button>
+            </div>
+            <div id="podcastList"></div>
+        </div>
+
+        <div id="tabQuiz" class="tab-content">
+            <h2 class="content-title">📝 سوالات تستی</h2>
+            <button class="add-btn admin-only" onclick="toggleForm('quizForm')">➕ افزودن سوال تستی</button>
+            <div class="admin-form" id="quizForm">
+                <label>📝 متن سوال</label>
+                <input type="text" id="quizQ" placeholder="سوال...">
+                <label>گزینه ۱</label><input type="text" id="quizO1">
+                <label>گزینه ۲</label><input type="text" id="quizO2">
+                <label>گزینه ۳</label><input type="text" id="quizO3">
+                <label>گزینه ۴</label><input type="text" id="quizO4">
+                <label>✅ شماره گزینه صحیح (۱ تا ۴)</label>
+                <input type="number" id="quizCorrect" min="1" max="4" value="1">
+                <button class="save-btn" onclick="addQuiz()">💾 ذخیره سوال</button>
+            </div>
+
+            <button class="add-btn admin-only" onclick="toggleForm('quizPdfForm')">➕ افزودن PDF سوالات تستی</button>
+            <div class="admin-form" id="quizPdfForm">
+                <label>📝 عنوان PDF</label>
+                <input type="text" id="quizPdfTitle" placeholder="مثلاً: جزوه تستی فصل اول">
+                <label>📄 فایل PDF از گوشی انتخاب کن</label>
+                <label class="file-drop" id="quizPdfDrop">
+                    <input type="file" id="quizPdfFile" accept="application/pdf" onchange="showFileName(this, 'quizPdfDrop')">
+                    <span class="file-icon">📄</span>
+                    <span class="file-text">برای انتخاب فایل PDF کلیک کن</span>
+                    <span class="file-sub">فقط فایل PDF</span>
+                    <span class="file-name"></span>
+                </label>
+                <button class="save-btn" onclick="addQuizPdf()">💾 ذخیره PDF</button>
+            </div>
+
+            <div id="quizList"></div>
+            <div id="quizPdfList"></div>
+        </div>
+            <div id="tabEssay" class="tab-content">
+        <h2 class="content-title">✍️ سوالات تشریحی</h2>
+        <button class="add-btn admin-only" onclick="toggleForm('essayForm')">➕ افزودن سوال تشریحی</button>
+        <div class="admin-form" id="essayForm">
+            <label>📝 متن سوال</label>
+            <textarea id="essayQ" rows="2"></textarea>
+            <label>✅ پاسخ</label>
+            <textarea id="essayA" rows="3"></textarea>
+            <button class="save-btn" onclick="addEssay()">💾 ذخیره سوال</button>
+        </div>
+
+        <button class="add-btn admin-only" onclick="toggleForm('essayPdfForm')">➕ افزودن PDF سوالات تشریحی</button>
+        <div class="admin-form" id="essayPdfForm">
+            <label>📝 عنوان PDF</label>
+            <input type="text" id="essayPdfTitle" placeholder="مثلاً: جزوه تشریحی فصل اول">
+            <label>📄 فایل PDF از گوشی انتخاب کن</label>
+            <label class="file-drop" id="essayPdfDrop">
+                <input type="file" id="essayPdfFile" accept="application/pdf" onchange="showFileName(this, 'essayPdfDrop')">
+                <span class="file-icon">📄</span>
+                <span class="file-text">برای انتخاب فایل PDF کلیک کن</span>
+                <span class="file-sub">فقط فایل PDF</span>
+                <span class="file-name"></span>
+            </label>
+            <button class="save-btn" onclick="addEssayPdf()">💾 ذخیره PDF</button>
+        </div>
+
+        <div id="essayList"></div>
+        <div id="essayPdfList"></div>
+    </div>
+
+    <div id="tabServices" class="tab-content">
+        <h2 class="content-title">🎁 خدمات رایگان</h2>
+        <button class="add-btn admin-only" onclick="toggleForm('serviceForm')">➕ افزودن تصویر</button>
+        <div class="admin-form" id="serviceForm">
+            <label>🖼️ لینک تصویر</label>
+            <input type="text" id="serviceImg" placeholder="https://example.com/image.jpg">
+            <button class="save-btn" onclick="addService()">💾 ذخیره تصویر</button>
+        </div>
+        <div class="gallery" id="serviceList"></div>
+    </div>
+</div>
+
+<footer>
+    <h3>📞 ارتباط با ما</h3>
+    <div class="contact-line">
+        <p>🦋 آدرس ما در بله</p>
+        <a id="baleLink">🆔 @Rastegar_Psychology</a>
+        <p style="margin-top: 0.8rem;">☎️ <a class="phone" id="phoneLink">۰۹۳۰۳۳۳۴۲۲۷</a></p>
+    </div>
+</footer>
+
+<button class="admin-trigger" id="adminTrigger" title="ورود مدیر">🔒</button>
+
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+        <h3>🔐 ورود مدیر</h3>
+        <input type="password" id="adminPass" placeholder="رمز را وارد کنید">
+        <button onclick="tryLogin()">ورود</button>
+        <button class="close" onclick="closeLogin()">انصراف</button>
+    </div>
+</div>
+
+<script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function showFileName(input, dropId) {
+            const drop = document.getElementById(dropId);
+            const nameEl = drop.querySelector('.file-name');
+            if (input.files && input.files[0]) {
+                drop.classList.add('has-file');
+                nameEl.textContent = '✅ ' + input.files[0].name;
+            } else {
+                drop.classList.remove('has-file');
+                nameEl.textContent = '';
+            }
+        }
+
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        function applyTheme(isDark) {
+            root.classList.toggle('dark-mode', isDark);
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e) {}
+        }
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme'); } catch(e) {}
+        applyTheme(savedTheme === 'dark');
+        themeToggle.addEventListener('click', () => {
+            applyTheme(!root.classList.contains('dark-mode'));
+        });
+
+        const colorDots = document.querySelectorAll('.color-dot');
+        function applyColor(color) {
+            document.body.classList.remove('theme-green', 'theme-blue', 'theme-orange');
+            document.body.classList.add('theme-' + color);
+            colorDots.forEach(d => d.classList.toggle('active', d.dataset.color === color));
+            try { localStorage.setItem('colorTheme', color); } catch(e) {}
+        }
+        colorDots.forEach(dot => {
+            dot.addEventListener('click', () => applyColor(dot.dataset.color));
+        });
+        let savedColor = null;
+        try { savedColor = localStorage.getItem('colorTheme'); } catch(e) {}
+        if (!['green','blue','orange'].includes(savedColor)) savedColor = 'green';
+        applyColor(savedColor);
+
+        document.getElementById('baleLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const url = 'https://ble.ir/Rastegar_Psychology';
+            const win = window.open(url, '_blank');
+            if (!win) {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    alert('✅ لینک بله کپی شد!\n' + url);
+                } catch(err) {
+                    prompt('لینک رو کپی کن:', url);
+                }
+            }
+        });
+
+        document.getElementById('phoneLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const phone = '+989303334227';
+            const displayPhone = '۰۹۳۰۳۳۳۴۲۲۷';
+            try {
+                window.location.href = 'tel:' + phone;
+            } catch(err) {}
+            setTimeout(async () => {
+                if (document.visibilityState === 'visible') {
+                    try {
+                        await navigator.clipboard.writeText(displayPhone);
+                        alert('✅ شماره تلفن کپی شد!\n' + displayPhone);
+                    } catch(err) {
+                        prompt('شماره رو کپی کن:', displayPhone);
+                    }
+                }
+            }, 500);
+        });
+
+        const ADMIN_PASSWORD = "8793";
+        let isAdmin = false;
+        const adminTrigger = document.getElementById('adminTrigger');
+        const loginOverlay = document.getElementById('loginOverlay');
+
+        document.body.classList.remove('admin-mode');
+
+        adminTrigger.addEventListener('click', () => {
+            if (isAdmin) {
+                isAdmin = false;
+                document.body.classList.remove('admin-mode');
+                refreshAdminUI();
+            } else {
+                loginOverlay.classList.add('open');
+            }
+        });
+
+        function tryLogin() {
+            if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.body.classList.add('admin-mode');
+                closeLogin();
+                refreshAdminUI();
+            } else {
+                alert("رمز اشتباه است!");
+            }
+        }
+        function closeLogin() {
+            loginOverlay.classList.remove('open');
+            document.getElementById('adminPass').value = "";
+        }
+
+        function refreshAdminUI() {
+            adminTrigger.textContent = isAdmin ? '🔓' : '🔒';
+            if (!isAdmin) {
+                document.querySelectorAll('.admin-form').forEach(f => f.classList.remove('show'));
+            }
+            renderAll();
+        }
+
+        let podcasts    = JSON.parse(localStorage.getItem("rs_podcasts") || "[]");
+        let quizzes     = JSON.parse(localStorage.getItem("rs_quizzes")  || "[]");
+        let essays      = JSON.parse(localStorage.getItem("rs_essays")   || "[]");
+        let services    = JSON.parse(localStorage.getItem("rs_services") || "[]");
+        let quizPdfs    = JSON.parse(localStorage.getItem("rs_quizPdfs") || "[]");
+        let essayPdfs   = JSON.parse(localStorage.getItem("rs_essayPdfs")|| "[]");
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open("rs_files_db", 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains("files")) {
+                        db.createObjectStore("files", { keyPath: "id" });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function saveFileToDB(id, blob) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("files", "readwrite");
+                tx.objectStore("files").put({ id, blob });
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+        async function getFileFromDB(id) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("files", "readonly");
+                const req = tx.objectStore("files").get(id);
+                req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function deleteFileFromDB(id) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("files", "readwrite");
+                tx.objectStore("files").delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function save() {
+            localStorage.setItem("rs_podcasts", JSON.stringify(podcasts));
+            localStorage.setItem("rs_quizzes",  JSON.stringify(quizzes));
+            localStorage.setItem("rs_essays",   JSON.stringify(essays));
+            localStorage.setItem("rs_services", JSON.stringify(services));
+            localStorage.setItem("rs_quizPdfs", JSON.stringify(quizPdfs));
+            localStorage.setItem("rs_essayPdfs", JSON.stringify(essayPdfs));
+        }
+
+        function toggleForm(id) {
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        async function addPodcast() {
+            const t = document.getElementById("podcastTitle").value.trim();
+            const fileInput = document.getElementById("podcastFile");
+            const file = fileInput.files[0];
+            if (!t || !file) return alert("عنوان و فایل صوتی را انتخاب کن");
+            const id = "pod_" + Date.now();
+            await saveFileToDB(id, file);
+            podcasts.push({ id, t, fileName: file.name, type: file.type });
+            document.getElementById("podcastTitle").value = "";
+            fileInput.value = "";
+            document.getElementById('podcastDrop').classList.remove('has-file');
+            document.querySelector('#podcastDrop .file-name').textContent = "";
+            save(); renderPodcasts();
+        }
+        async function delPodcast(i) {
+            if (!confirm("حذف شود؟")) return;
+            const p = podcasts[i];
+            if (p.id) await deleteFileFromDB(p.id);
+            podcasts.splice(i, 1);
+            save(); renderPodcasts();
+        }
+        async function renderPodcasts() {
+            const box = document.getElementById("podcastList");
+            if (!podcasts.length) {
+                box.innerHTML = '<p class="empty-msg">هنوز پادکستی اضافه نشده 🎧</p>';
+                return;
+            }
+            const htmlParts = [];
+            for (let i = 0; i < podcasts.length; i++) {
+                const p = podcasts[i];
+                let audioUrl = "";
+                if (p.id) {
+                    const blob = await getFileFromDB(p.id);
+                    if (blob) audioUrl = URL.createObjectURL(blob);
+                } else if (p.u) {
+                    audioUrl = p.u;
+                }
+                htmlParts.push(`
+                    <div class="podcast-item">
+                        <div class="icon">🎧</div>
+                        <div class="info">
+                            <strong>${p.t}</strong>
+                            ${audioUrl ? `<audio controls src="${audioUrl}"></audio>` : '<p style="font-size:0.85rem;color:var(--muted-color)">فایل یافت نشد</p>'}
+                        </div>
+                        ${isAdmin ? `<button class="del-btn" onclick="delPodcast(${i})">حذف</button>` : ""}
+                    </div>
+                `);
+            }
+            box.innerHTML = htmlParts.join("");
+        }
+
+        function addQuiz() {
+            const q = document.getElementById("quizQ").value.trim();
+            const o = [1,2,3,4].map(n => document.getElementById("quizO"+n).value.trim());
+            const c = parseInt(document.getElementById("quizCorrect").value);
+            if (!q || o.some(x=>!x) || c<1 || c>4) return alert("همه گزینه‌ها را کامل کن");
+            quizzes.push({ q, opts:o, correct:c-1 });
+            ["quizQ","quizO1","quizO2","quizO3","quizO4"].forEach(id => document.getElementById(id).value="");
+            document.getElementById("quizCorrect").value = 1;
+            save(); renderQuizzes();
+        }
+        function delQuiz(i) {
+            if (!confirm("حذف شود؟")) return;
+            quizzes.splice(i, 1);
+            save(); renderQuizzes();
+        }
+        function answerQuiz(i, idx) {
+            const card = document.getElementById("quizCard"+i);
+            card.querySelectorAll(".opt").forEach((el,j) => {
+                el.classList.remove("correct","wrong");
+                if (j === quizzes[i].correct) el.classList.add("correct");
+            });
+            if (idx !== quizzes[i].correct) card.querySelectorAll(".opt")[idx].classList.add("wrong");
+            card.querySelector(".answer").style.display = "block";
+        }
+        function renderQuizzes() {
+            const box = document.getElementById("quizList");
+            if (!quizzes.length) {
+                box.innerHTML = '<p class="empty-msg">هنوز سوال تستی اضافه نشده 📝</p>';
+                return;
+            }
+            box.innerHTML = quizzes.map((qz,i) => `
+                <div class="quiz-item" id="quizCard${i}">
+                    <div class="q">${i+1}. ${qz.q}</div>
+                    ${qz.opts.map((o,j)=>`<span class="opt" onclick="answerQuiz(${i},${j})">${j+1}) ${o}</span>`).join("")}
+                    <div class="answer">✅ پاسخ صحیح: گزینه ${qz.correct+1}</div>
+                    ${isAdmin ? `<button class="del-btn" style="margin-top:0.8rem" onclick="delQuiz(${i})">حذف</button>` : ""}
+                </div>
+            `).join("");
+        }
+
+        async function addQuizPdf() {
+            const t = document.getElementById("quizPdfTitle").value.trim();
+            const fileInput = document.getElementById("quizPdfFile");
+            const file = fileInput.files[0];
+            if (!t || !file) return alert("عنوان و فایل PDF را انتخاب کن");
+            const id = "quizpdf_" + Date.now();
+            await saveFileToDB(id, file);
+            quizPdfs.push({ id, t, fileName: file.name });
+            document.getElementById("quizPdfTitle").value = "";
+            fileInput.value = "";
+            document.getElementById('quizPdfDrop').classList.remove('has-file');
+            document.querySelector('#quizPdfDrop .file-name').textContent = "";
+            save(); renderQuizPdfs();
+        }
+        async function delQuizPdf(i) {
+            if (!confirm("حذف شود؟")) return;
+            const p = quizPdfs[i];
+            if (p.id) await deleteFileFromDB(p.id);
+            quizPdfs.splice(i, 1);
+            save(); renderQuizPdfs();
+        }
+        async function renderQuizPdfs() {
+            const box = document.getElementById("quizPdfList");
+            if (!quizPdfs.length) { box.innerHTML = ""; return; }
+            const parts = [];
+            for (let i = 0; i < quizPdfs.length; i++) {
+                const p = quizPdfs[i];
+                let url = "";
+                if (p.id) {
+                    const blob = await getFileFromDB(p.id);
+                    if (blob) url = URL.createObjectURL(blob);
+                }
+                parts.push(`
+                    <div class="pdf-item">
+                        <div class="icon">📄</div>
+                        <div class="info">
+                            <strong>${p.t}</strong>
+                            <div class="pdf-actions">
+                                ${url ? `<a href="${url}" target="_blank">👁 باز کردن</a><a href="${url}" download="${p.fileName}">💾 دانلود</a>` : '<span style="font-size:0.85rem;color:var(--muted-color)">فایل یافت نشد</span>'}
+                            </div>
+                        </div>
+                        ${isAdmin ? `<button class="del-btn" onclick="delQuizPdf(${i})">حذف</button>` : ""}
+                    </div>
+                `);
+            }
+            box.innerHTML = parts.join("");
+        }
+
+        function addEssay() {
+            const q = document.getElementById("essayQ").value.trim();
+            const a = document.getElementById("essayA").value.trim();
+            if (!q || !a) return alert("سوال و پاسخ را کامل کن");
+            essays.push({ q, a });
+            document.getElementById("essayQ").value = "";
+            document.getElementById("essayA").value = "";
+            save(); renderEssays();
+        }
+        function delEssay(i) {
+            if (!confirm("حذف شود؟")) return;
+            essays.splice(i, 1);
+            save(); renderEssays();
+        }
+        function toggleEssayAns(i) {
+            const el = document.getElementById("essayAns"+i);
+            el.style.display = el.style.display === "block" ? "none" : "block";
+        }
+        function renderEssays() {
+            const box = document.getElementById("essayList");
+            if (!essays.length) {
+                box.innerHTML = '<p class="empty-msg">هنوز سوال تشریحی اضافه نشده ✍️</p>';
+                return;
+            }
+            box.innerHTML = essays.map((e,i) => `
+                <div class="essay-item">
+                    <div class="q">${i+1}. ${e.q}</div>
+                    <button class="toggle-ans" onclick="toggleEssayAns(${i})">👁 نمایش/مخفی پاسخ</button>
+                    <div class="a" id="essayAns${i}">${e.a}</div>
+                    ${isAdmin ? `<button class="del-btn" style="margin-top:0.8rem" onclick="delEssay(${i})">حذف</button>` : ""}
+                </div>
+            `).join("");
+        }
+
+        async function addEssayPdf() {
+            const t = document.getElementById("essayPdfTitle").value.trim();
+            const fileInput = document.getElementById("essayPdfFile");
+            const file = fileInput.files[0];
+            if (!t || !file) return alert("عنوان و فایل PDF را انتخاب کن");
+            const id = "essaypdf_" + Date.now();
+            await saveFileToDB(id, file);
+            essayPdfs.push({ id, t, fileName: file.name });
+            document.getElementById("essayPdfTitle").value = "";
+            fileInput.value = "";
+            document.getElementById('essayPdfDrop').classList.remove('has-file');
+            document.querySelector('#essayPdfDrop .file-name').textContent = "";
+            save(); renderEssayPdfs();
+        }
+        async function delEssayPdf(i) {
+            if (!confirm("حذف شود؟")) return;
+            const p = essayPdfs[i];
+            if (p.id) await deleteFileFromDB(p.id);
+            essayPdfs.splice(i, 1);
+            save(); renderEssayPdfs();
+        }
+        async function renderEssayPdfs() {
+            const box = document.getElementById("essayPdfList");
+            if (!essayPdfs.length) { box.innerHTML = ""; return; }
+            const parts = [];
+            for (let i = 0; i < essayPdfs.length; i++) {
+                const p = essayPdfs[i];
+                let url = "";
+                if (p.id) {
+                    const blob = await getFileFromDB(p.id);
+                    if (blob) url = URL.createObjectURL(blob);
+                }
+                parts.push(`
+                    <div class="pdf-item">
+                        <div class="icon">📄</div>
+                        <div class="info">
+                            <strong>${p.t}</strong>
+                            <div class="pdf-actions">
+                                ${url ? `<a href="${url}" target="_blank">👁 باز کردن</a><a href="${url}" download="${p.fileName}">💾 دانلود</a>` : '<span style="font-size:0.85rem;color:var(--muted-color)">فایل یافت نشد</span>'}
+                            </div>
+                        </div>
+                        ${isAdmin ? `<button class="del-btn" onclick="delEssayPdf(${i})">حذف</button>` : ""}
+                    </div>
+                `);
+            }
+            box.innerHTML = parts.join("");
+        }
+
+        function addService() {
+            const img = document.getElementById("serviceImg").value.trim();
+            if (!img) return alert("لینک تصویر را وارد کن");
+            services.push(img);
+            document.getElementById("serviceImg").value = "";
+            save(); renderServices();
+        }
+        function delService(i) {
+            if (!confirm("حذف شود؟")) return;
+            services.splice(i, 1);
+            save(); renderServices();
+        }
+        function renderServices() {
+            const box = document.getElementById("serviceList");
+            if (!services.length) {
+                box.innerHTML = '<p class="empty-msg" style="grid-column:1/-1">هنوز تصویری اضافه نشده 🎁</p>';
+                return;
+            }
+            box.innerHTML = services.map((u, i) => `
+                <div class="img-wrap">
+                    ${isAdmin ? `<button class="del-btn" onclick="delService(${i})">حذف</button>` : ""}
+                    <img src="${u}" alt="خدمت ${i+1}" onclick="window.open('${u}','_blank')">
+                </div>
+            `).join("");
+        }
+
+        function renderAll() {
+            renderPodcasts();
+            renderQuizzes();
+            renderQuizPdfs();
+            renderEssays();
+            renderEssayPdfs();
+            renderServices();
+        }
+        renderAll();
+    </script>
+</body>
+</html>
