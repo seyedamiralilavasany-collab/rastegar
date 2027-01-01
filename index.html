@@ -87,8 +87,7 @@
         .quiz-item .opt.correct { background: var(--primary-bg); border-color: var(--primary-color); color: var(--primary-color); font-weight: 700; }
         .quiz-item .opt.wrong { background: #ffe0e3; border-color: #ff4757; color: #b00; }
         .quiz-item .answer { font-size: 0.9rem; color: var(--primary-color); margin-top: 1rem; padding: 0.6rem 1rem; background: var(--primary-bg); border-radius: 8px; font-weight: 700; display: none; }
-
-        .essay-item { background: var(--light-box-bg); padding: 1.2rem; border-radius: 14px; margin-bottom: 1.2rem; border-right: 4px solid var(--primary-light); }
+                .essay-item { background: var(--light-box-bg); padding: 1.2rem; border-radius: 14px; margin-bottom: 1.2rem; border-right: 4px solid var(--primary-light); }
         .essay-item .q { font-weight: 700; color: var(--primary-color); font-size: 1.05rem; line-height: 1.9; }
         .essay-item .a { margin-top: 1rem; padding: 1rem; background: var(--card-bg); border-radius: 8px; border-right: 3px solid var(--primary-color); font-size: 0.95rem; line-height: 2; display: none; }
         .essay-item .toggle-ans { margin-top: 0.8rem; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; padding: 0.5rem 1.1rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 700; font-family: 'Vazirmatn', sans-serif; transition: transform 0.2s; }
@@ -187,8 +186,21 @@
         @media (max-width: 600px) {
             .tab-btn { font-size: 0.85rem; padding: 0.55rem 1rem; }
             header h1 { font-size: 1.7rem; }
-            head
-            <body class="theme-green">
+            header .slogan { font-size: 0.9rem; }
+            .tab-content { padding: 1.5rem; }
+            .content-title { font-size: 1.25rem; }
+            .color-dot { width: 22px; height: 22px; }
+            .podcast-item { flex-wrap: wrap; }
+            .podcast-item audio { width: 100%; }
+            .theme-toggle-header { width: 38px; height: 38px; font-size: 1.05rem; top: 0.8rem; left: 0.8rem; }
+            footer h3 { font-size: 1.1rem; }
+            footer .contact-line { font-size: 0.9rem; }
+            .header-logo { width: 180px; height: 180px; padding: 10px; }
+            .chat-messages { height: 300px; }
+        }
+    </style>
+</head>
+<body class="theme-green">
     <header>
         <button class="theme-toggle-header" id="themeToggle" title="تغییر حالت روز/شب">🌙</button>
         <div class="header-logo">
@@ -268,7 +280,7 @@
             <div id="quizList"></div>
             <div id="quizPdfList"></div>
         </div>
-                <div id="tabEssay" class="tab-content">
+            <div id="tabEssay" class="tab-content">
         <h2 class="content-title">✍️ سوالات تشریحی</h2>
         <button class="add-btn admin-only" onclick="toggleForm('essayForm')">➕ افزودن سوال تشریحی</button>
         <div class="admin-form" id="essayForm">
@@ -358,199 +370,187 @@
 </div>
 
 <script>
-                  function openTab(evt, tabName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tab-content");
-            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
-            tablinks = document.getElementsByClassName("tab-btn");
-            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
+    function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tab-content");
+    for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
+    tablinks = document.getElementsByClassName("tab-btn");
+    for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+
+function showFileName(input, dropId) {
+    const drop = document.getElementById(dropId);
+    const nameEl = drop.querySelector('.file-name');
+    if (input.files && input.files[0]) {
+        drop.classList.add('has-file');
+        nameEl.textContent = '✅ ' + input.files[0].name;
+    } else {
+        drop.classList.remove('has-file');
+        nameEl.textContent = '';
+    }
+}
+
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+function applyTheme(isDark) {
+    root.classList.toggle('dark-mode', isDark);
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e) {}
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('theme'); } catch(e) {}
+applyTheme(savedTheme === 'dark');
+themeToggle.addEventListener('click', () => {
+    applyTheme(!root.classList.contains('dark-mode'));
+});
+
+const colorDots = document.querySelectorAll('.color-dot');
+function applyColor(color) {
+    document.body.classList.remove('theme-green', 'theme-blue', 'theme-orange');
+    document.body.classList.add('theme-' + color);
+    colorDots.forEach(d => d.classList.toggle('active', d.dataset.color === color));
+    try { localStorage.setItem('colorTheme', color); } catch(e) {}
+}
+colorDots.forEach(dot => {
+    dot.addEventListener('click', () => applyColor(dot.dataset.color));
+});
+let savedColor = null;
+try { savedColor = localStorage.getItem('colorTheme'); } catch(e) {}
+if (!['green','blue','orange'].includes(savedColor)) savedColor = 'green';
+applyColor(savedColor);
+
+document.getElementById('baleLink').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const url = 'https://ble.ir/Rastegar_Psychology';
+    const win = window.open(url, '_blank');
+    if (!win) {
+        try {
+            await navigator.clipboard.writeText(url);
+            alert('✅ لینک بله کپی شد!\n' + url);
+        } catch(err) {
+            prompt('لینک رو کپی کن:', url);
         }
+    }
+});
 
-        function showFileName(input, dropId) {
-            const drop = document.getElementById(dropId);
-            const nameEl = drop.querySelector('.file-name');
-            if (input.files && input.files[0]) {
-                drop.classList.add('has-file');
-                nameEl.textContent = '✅ ' + input.files[0].name;
-            } else {
-                drop.classList.remove('has-file');
-                nameEl.textContent = '';
-            }
-        }
-
-        /* ============ تم روز/شب ============ */
-        const themeToggle = document.getElementById('themeToggle');
-        const root = document.documentElement;
-        function applyTheme(isDark) {
-            root.classList.toggle('dark-mode', isDark);
-            themeToggle.textContent = isDark ? '☀️' : '🌙';
-            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e) {}
-        }
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem('theme'); } catch(e) {}
-        applyTheme(savedTheme === 'dark');
-        themeToggle.addEventListener('click', () => {
-            applyTheme(!root.classList.contains('dark-mode'));
-        });
-
-        /* ============ رنگ تم ============ */
-        const colorDots = document.querySelectorAll('.color-dot');
-        function applyColor(color) {
-            document.body.classList.remove('theme-green', 'theme-blue', 'theme-orange');
-            document.body.classList.add('theme-' + color);
-            colorDots.forEach(d => d.classList.toggle('active', d.dataset.color === color));
-            try { localStorage.setItem('colorTheme', color); } catch(e) {}
-        }
-        colorDots.forEach(dot => {
-            dot.addEventListener('click', () => applyColor(dot.dataset.color));
-        });
-        let savedColor = null;
-        try { savedColor = localStorage.getItem('colorTheme'); } catch(e) {}
-        if (!['green','blue','orange'].includes(savedColor)) savedColor = 'green';
-        applyColor(savedColor);
-
-        /* ============ ارتباط با ما ============ */
-        document.getElementById('baleLink').addEventListener('click', async (e) => {
-            e.preventDefault();
-            const url = 'https://ble.ir/Rastegar_Psychology';
-            const win = window.open(url, '_blank');
-            if (!win) {
-                try {
-                    await navigator.clipboard.writeText(url);
-                    alert('✅ لینک بله کپی شد!\n' + url);
-                } catch(err) {
-                    prompt('لینک رو کپی کن:', url);
-                }
-            }
-        });
-
-        document.getElementById('phoneLink').addEventListener('click', async (e) => {
-            e.preventDefault();
-            const phone = '+989303334227';
-            const displayPhone = '۰۹۳۰۳۳۳۴۲۲۷';
+document.getElementById('phoneLink').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const phone = '+989303334227';
+    const displayPhone = '۰۹۳۰۳۳۳۴۲۲۷';
+    try { window.location.href = 'tel:' + phone; } catch(err) {}
+    setTimeout(async () => {
+        if (document.visibilityState === 'visible') {
             try {
-                window.location.href = 'tel:' + phone;
-            } catch(err) {}
-            setTimeout(async () => {
-                if (document.visibilityState === 'visible') {
-                    try {
-                        await navigator.clipboard.writeText(displayPhone);
-                        alert('✅ شماره تلفن کپی شد!\n' + displayPhone);
-                    } catch(err) {
-                        prompt('شماره رو کپی کن:', displayPhone);
-                    }
-                }
-            }, 500);
-        });
+                await navigator.clipboard.writeText(displayPhone);
+                alert('✅ شماره تلفن کپی شد!\n' + displayPhone);
+            } catch(err) {
+                prompt('شماره رو کپی کن:', displayPhone);
+            }
+        }
+    }, 500);
+});
 
-        /* ============ مدیر ============ */
-        const ADMIN_PASSWORD = "8793";
-        let isAdmin = false;
-        const adminTrigger = document.getElementById('adminTrigger');
-        const loginOverlay = document.getElementById('loginOverlay');
+const ADMIN_PASSWORD = "8793";
+let isAdmin = false;
+const adminTrigger = document.getElementById('adminTrigger');
+const loginOverlay = document.getElementById('loginOverlay');
+document.body.classList.remove('admin-mode');
 
+adminTrigger.addEventListener('click', () => {
+    if (isAdmin) {
+        isAdmin = false;
         document.body.classList.remove('admin-mode');
+        refreshAdminUI();
+    } else {
+        loginOverlay.classList.add('open');
+    }
+});
 
-        adminTrigger.addEventListener('click', () => {
-            if (isAdmin) {
-                isAdmin = false;
-                document.body.classList.remove('admin-mode');
-                refreshAdminUI();
-            } else {
-                loginOverlay.classList.add('open');
+function tryLogin() {
+    if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        document.body.classList.add('admin-mode');
+        closeLogin();
+        refreshAdminUI();
+    } else {
+        alert("رمز اشتباه است!");
+    }
+}
+function closeLogin() {
+    loginOverlay.classList.remove('open');
+    document.getElementById('adminPass').value = "";
+}
+function refreshAdminUI() {
+    adminTrigger.textContent = isAdmin ? '🔓' : '🔒';
+    if (!isAdmin) {
+        document.querySelectorAll('.admin-form').forEach(f => f.classList.remove('show'));
+    }
+    renderAll();
+    loadClassLinkInfo();
+}
+
+let podcasts    = JSON.parse(localStorage.getItem("rs_podcasts") || "[]");
+let quizzes     = JSON.parse(localStorage.getItem("rs_quizzes")  || "[]");
+let essays      = JSON.parse(localStorage.getItem("rs_essays")   || "[]");
+let services    = JSON.parse(localStorage.getItem("rs_services") || "[]");
+let quizPdfs    = JSON.parse(localStorage.getItem("rs_quizPdfs") || "[]");
+let essayPdfs   = JSON.parse(localStorage.getItem("rs_essayPdfs")|| "[]");
+
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open("rs_files_db", 1);
+        req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("files")) {
+                db.createObjectStore("files", { keyPath: "id" });
             }
-        });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+async function saveFileToDB(id, blob) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put({ id, blob });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+    });
+}
+async function getFileFromDB(id) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readonly");
+        const req = tx.objectStore("files").get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+    });
+}
+async function deleteFileFromDB(id) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+    });
+}
 
-        function tryLogin() {
-            if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
-                isAdmin = true;
-                document.body.classList.add('admin-mode');
-                closeLogin();
-                refreshAdminUI();
-            } else {
-                alert("رمز اشتباه است!");
-            }
-        }
-        function closeLogin() {
-            loginOverlay.classList.remove('open');
-            document.getElementById('adminPass').value = "";
-        }
-
-        function refreshAdminUI() {
-            adminTrigger.textContent = isAdmin ? '🔓' : '🔒';
-            if (!isAdmin) {
-                document.querySelectorAll('.admin-form').forEach(f => f.classList.remove('show'));
-            }
-            renderAll();
-            loadClassLinkInfo();
-        }
-
-        /* ============ داده‌ها ============ */
-        let podcasts    = JSON.parse(localStorage.getItem("rs_podcasts") || "[]");
-        let quizzes     = JSON.parse(localStorage.getItem("rs_quizzes")  || "[]");
-        let essays      = JSON.parse(localStorage.getItem("rs_essays")   || "[]");
-        let services    = JSON.parse(localStorage.getItem("rs_services") || "[]");
-        let quizPdfs    = JSON.parse(localStorage.getItem("rs_quizPdfs") || "[]");
-        let essayPdfs   = JSON.parse(localStorage.getItem("rs_essayPdfs")|| "[]");
-
-        /* ============ IndexedDB برای فایل‌ها ============ */
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                const req = indexedDB.open("rs_files_db", 1);
-                req.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains("files")) {
-                        db.createObjectStore("files", { keyPath: "id" });
-                    }
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
-        async function saveFileToDB(id, blob) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction("files", "readwrite");
-                tx.objectStore("files").put({ id, blob });
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-        async function getFileFromDB(id) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction("files", "readonly");
-                const req = tx.objectStore("files").get(id);
-                req.onsuccess = () => resolve(req.result ? req.result.blob : null);
-                req.onerror = () => reject(req.error);
-            });
-        }
-        async function deleteFileFromDB(id) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction("files", "readwrite");
-                tx.objectStore("files").delete(id);
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        function save() {
-            localStorage.setItem("rs_podcasts", JSON.stringify(podcasts));
-            localStorage.setItem("rs_quizzes",  JSON.stringify(quizzes));
-            localStorage.setItem("rs_essays",   JSON.stringify(essays));
-            localStorage.setItem("rs_services", JSON.stringify(services));
-            localStorage.setItem("rs_quizPdfs", JSON.stringify(quizPdfs));
-            localStorage.setItem("rs_essayPdfs", JSON.stringify(essayPdfs));
-        }
-
-        function toggleForm(id) {
-            document.getElementById(id).classList.toggle("show");
-        }
-
-        /* ============ پادکست ============ */
+function save() {
+    localStorage.setItem("rs_podcasts", JSON.stringify(podcasts));
+    localStorage.setItem("rs_quizzes",  JSON.stringify(quizzes));
+    localStorage.setItem("rs_essays",   JSON.stringify(essays));
+    localStorage.setItem("rs_services", JSON.stringify(services));
+    localStorage.setItem("rs_quizPdfs", JSON.stringify(quizPdfs));
+    localStorage.setItem("rs_essayPdfs", JSON.stringify(essayPdfs));
+}
+function toggleForm(id) {
+    document.getElementById(id).classList.toggle("show");
+    }
+            /* ============ پادکست ============ */
         async function addPodcast() {
             const t = document.getElementById("podcastTitle").value.trim();
             const fileInput = document.getElementById("podcastFile");
@@ -585,9 +585,7 @@
                 if (p.id) {
                     const blob = await getFileFromDB(p.id);
                     if (blob) audioUrl = URL.createObjectURL(blob);
-                } else if (p.u) {
-                    audioUrl = p.u;
-                }
+                } else if (p.u) { audioUrl = p.u; }
                 htmlParts.push(`
                     <div class="podcast-item">
                         <div class="icon">🎧</div>
@@ -602,7 +600,7 @@
             box.innerHTML = htmlParts.join("");
         }
 
-        /* ============ سوالات تستی ============ */
+        /* ============ تستی ============ */
         function addQuiz() {
             const q = document.getElementById("quizQ").value.trim();
             const o = [1,2,3,4].map(n => document.getElementById("quizO"+n).value.trim());
@@ -692,7 +690,7 @@
             box.innerHTML = parts.join("");
         }
 
-        /* ============ سوالات تشریحی ============ */
+        /* ============ تشریحی ============ */
         function addEssay() {
             const q = document.getElementById("essayQ").value.trim();
             const a = document.getElementById("essayA").value.trim();
@@ -795,4 +793,100 @@
                 box.innerHTML = '<p class="empty-msg" style="grid-column:1/-1">هنوز تصویری اضافه نشده 🎁</p>';
                 return;
             }
-            box.innerHTML = services.m  
+            box.innerHTML = services.map((u, i) => `
+                <div class="img-wrap">
+                    ${isAdmin ? `<button class="del-btn" onclick="delService(${i})">حذف</button>` : ""}
+                    <img src="${u}" alt="خدمت ${i+1}" onclick="window.open('${u}','_blank')">
+                </div>
+            `).join("");
+        }
+
+        /* ============ کلاس آنلاین: لینک از گیت‌هاب ============ */
+        async function fetchClassLink() {
+            try {
+                const res = await fetch('class_link.txt?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return null;
+                const text = (await res.text()).trim();
+                return text || null;
+            } catch(e) {
+                return null;
+            }
+        }
+
+        function getEditGithubLink() {
+            const host = location.hostname;
+            const path = location.pathname.split('/').filter(Boolean);
+            if (host.endsWith('.github.io') && path.length >= 1) {
+                const user = host.replace('.github.io','');
+                const repo = path[0];
+                return `https://github.com/${user}/${repo}/edit/main/class_link.txt`;
+            }
+            return 'https://github.com/';
+        }
+
+        async function loadClassLinkInfo() {
+            const editLink = document.getElementById('editGhLink');
+            if (editLink) editLink.href = getEditGithubLink();
+            const current = document.getElementById('currentClassLink');
+            if (current) {
+                const link = await fetchClassLink();
+                current.textContent = link || 'هنوز لینکی تنظیم نشده';
+            }
+        }
+
+        /* ============ چت کلاس آنلاین ============ */
+        function appendChatMessage(text, type, linkUrl) {
+            const box = document.getElementById('chatMessages');
+            const welcome = document.getElementById('chatWelcome');
+            if (welcome) welcome.style.display = 'none';
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + type;
+            if (type === 'guest') {
+                div.textContent = text;
+            } else {
+                if (linkUrl) {
+                    div.innerHTML = text + '<br><a href="' + linkUrl + '" target="_blank" rel="noopener">' + linkUrl + '</a>';
+                } else {
+                    div.textContent = text;
+                }
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            appendChatMessage(msg, 'guest');
+            input.value = '';
+
+            const normalized = msg.replace(/\s+/g, ' ');
+            const wantsLink = normalized.includes('لینک') || normalized.includes('کلاس');
+
+            if (wantsLink) {
+                const link = await fetchClassLink();
+                if (link) {
+                    appendChatMessage('🎓 لینک کلاس شما:', 'bot', link);
+                } else {
+                    appendChatMessage('⚠️ لینک کلاس هنوز تنظیم نشده. لطفاً به مدیر پیام بده یا بعداً تلاش کن.', 'bot');
+                }
+            } else {
+                appendChatMessage('پیامت دریافت شد ✅ برای دریافت لینک کلاس بنویس: «سلام لینک می‌خوام»', 'bot');
+            }
+        }
+
+        /* ============ راه‌اندازی ============ */
+        function renderAll() {
+            renderPodcasts();
+            renderQuizzes();
+            renderQuizPdfs();
+            renderEssays();
+            renderEssayPdfs();
+            renderServices();
+        }
+        renderAll();
+        loadClassLinkInfo();
+    </script>
+</body>
+</html>
