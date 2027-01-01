@@ -326,15 +326,9 @@
         <h2 class="content-title">🎓 کلاس آنلاین</h2>
 
         <div class="chat-container">
-            <div class="chat-messages" id="chatMessages">
-                <div class="chat-welcome" id="chatWelcome">
-                    سلام! 👋<br>
-                    برای دریافت لینک کلاس، کافیه بنویسی:<br>
-                    <strong>«سلام لینک می‌خوام»</strong>
-                </div>
-            </div>
+            <div class="chat-messages" id="chatMessages"></div>
             <div class="chat-input-row">
-                <input type="text" id="chatInput" placeholder="پیامت رو بنویس..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                <input type="text" id="chatInput" placeholder="پیامت را اینجا بنویس" onkeypress="if(event.key==='Enter') sendChatMessage()">
                 <button onclick="sendChatMessage()">ارسال</button>
             </div>
         </div>
@@ -837,8 +831,6 @@ function toggleForm(id) {
         /* ============ چت کلاس آنلاین ============ */
         function appendChatMessage(text, type, linkUrl) {
             const box = document.getElementById('chatMessages');
-            const welcome = document.getElementById('chatWelcome');
-            if (welcome) welcome.style.display = 'none';
             const div = document.createElement('div');
             div.className = 'chat-msg ' + type;
             if (type === 'guest') {
@@ -869,10 +861,10 @@ function toggleForm(id) {
                 if (link) {
                     appendChatMessage('🎓 لینک کلاس شما:', 'bot', link);
                 } else {
-                    appendChatMessage('⚠️ لینک کلاس هنوز تنظیم نشده. لطفاً به مدیر پیام بده یا بعداً تلاش کن.', 'bot');
+                    appendChatMessage('⚠️ لینک کلاس هنوز تنظیم نشده.', 'bot');
                 }
             } else {
-                appendChatMessage('پیامت دریافت شد ✅ برای دریافت لینک کلاس بنویس: «سلام لینک می‌خوام»', 'bot');
+                appendChatMessage('پیامت دریافت شد ✅', 'bot');
             }
         }
 
