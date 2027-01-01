@@ -44,29 +44,9 @@
         header .slogan { font-size: 1rem; opacity: 0.95; margin-top: 1rem; font-weight: 600; line-height: 1.9; }
         header .slogan .highlight { background: rgba(255,255,255,0.18); padding: 0.15rem 0.6rem; border-radius: 8px; display: inline-block; margin-top: 0.3rem; }
 
-        /* ===== لوگو (بزرگ و کامل، همه نوشته‌ها خوانا) ===== */
-        .header-logo {
-            width: 260px;
-            height: 260px;
-            border-radius: 24px;
-            background: white;
-            padding: 12px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.3), 0 0 0 5px rgba(255,255,255,0.25);
-            margin: 0 auto 1.4rem auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.4s ease;
-            position: relative;
-            z-index: 2;
-        }
+        .header-logo { width: 260px; height: 260px; border-radius: 24px; background: white; padding: 12px; box-shadow: 0 10px 35px rgba(0,0,0,0.3), 0 0 0 5px rgba(255,255,255,0.25); margin: 0 auto 1.4rem auto; display: flex; align-items: center; justify-content: center; transition: transform 0.4s ease; position: relative; z-index: 2; }
         .header-logo:hover { transform: scale(1.04); }
-        .header-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
+        .header-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
         .theme-toggle-header { position: absolute; top: 1.2rem; left: 1.2rem; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.4); color: white; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; backdrop-filter: blur(6px); }
         .theme-toggle-header:hover { background: rgba(255,255,255,0.35); transform: scale(1.08); }
@@ -129,116 +109,57 @@
         .pdf-item .info a { display: inline-block; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-decoration: none; padding: 0.45rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; transition: transform 0.2s; }
         .pdf-item .info a:hover { transform: translateY(-2px); }
 
+        /* ===== چت کلاس آنلاین ===== */
+        .chat-container { background: var(--light-box-bg); border: 2px solid var(--primary-bg); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+        .chat-messages { height: 360px; overflow-y: auto; background: var(--card-bg); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+        .chat-welcome { text-align: center; color: var(--muted-color); padding: 2rem 1rem; font-size: 0.95rem; margin: auto; line-height: 2; }
+        .chat-welcome strong { color: var(--primary-color); }
+        .chat-msg { padding: 0.75rem 1.05rem; border-radius: 14px; max-width: 80%; word-wrap: break-word; line-height: 1.7; font-size: 0.95rem; animation: fadeIn 0.3s ease-in-out; white-space: pre-wrap; }
+        .chat-msg.guest { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; align-self: flex-start; border-bottom-right-radius: 4px; }
+        .chat-msg.bot { background: var(--primary-bg); color: var(--primary-color); align-self: flex-end; border-bottom-left-radius: 4px; font-weight: 600; }
+        .chat-msg.bot a { color: var(--primary-color); text-decoration: underline; word-break: break-all; font-weight: 700; }
+        .chat-input-row { display: flex; gap: 0.5rem; }
+        .chat-input-row input { flex: 1; padding: 0.85rem 1rem; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; font-family: 'Vazirmatn', sans-serif; outline: none; background: var(--card-bg); color: var(--text-color); }
+        .chat-input-row input:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(76,175,80,0.15); }
+        .chat-input-row button { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; padding: 0 1.4rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-family: 'Vazirmatn', sans-serif; font-size: 0.95rem; transition: transform 0.2s; }
+        .chat-input-row button:hover { transform: translateY(-2px); }
+
+        .admin-link-section { margin-top: 1.5rem; padding: 1.5rem; background: var(--primary-bg); border-radius: 14px; border: 2px dashed var(--primary-light); }
+        .admin-link-section h3 { color: var(--primary-color); font-size: 1.1rem; margin-bottom: 1rem; }
+        .admin-link-section .current-link { background: var(--card-bg); padding: 0.7rem 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; word-break: break-all; margin-bottom: 1rem; direction: ltr; text-align: left; color: var(--primary-color); }
+        .admin-link-section p { font-size: 0.85rem; color: var(--muted-color); margin-bottom: 0.8rem; line-height: 1.9; }
+        .admin-link-section code { background: var(--card-bg); padding: 0.15rem 0.5rem; border-radius: 4px; font-family: monospace; color: var(--primary-color); }
+        .admin-link-section a.edit-gh { display: inline-block; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-decoration: none; padding: 0.7rem 1.5rem; border-radius: 10px; font-weight: 700; transition: transform 0.2s; }
+        .admin-link-section a.edit-gh:hover { transform: translateY(-2px); }
+
         body:not(.admin-mode) .admin-only { display: none !important; }
         body.admin-mode .admin-only { display: inline-flex; }
+        body.admin-mode .admin-link-section { display: block; }
 
-        .add-btn {
-            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-            color: white; border: none; border-radius: 12px;
-            padding: 0.75rem 1.5rem; cursor: pointer;
-            font-size: 0.95rem; font-weight: 700;
-            font-family: 'Vazirmatn', sans-serif;
-            transition: 0.25s; margin-bottom: 1.5rem;
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
+        .add-btn { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; border-radius: 12px; padding: 0.75rem 1.5rem; cursor: pointer; font-size: 0.95rem; font-weight: 700; font-family: 'Vazirmatn', sans-serif; transition: 0.25s; margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
         .add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
 
-        .admin-form {
-            background: linear-gradient(135deg, var(--primary-bg), var(--light-box-bg));
-            border: 2px dashed var(--primary-light);
-            padding: 1.8rem;
-            border-radius: 16px;
-            margin-bottom: 1.8rem;
-            display: none;
-            position: relative;
-            overflow: hidden;
-        }
+        .admin-form { background: linear-gradient(135deg, var(--primary-bg), var(--light-box-bg)); border: 2px dashed var(--primary-light); padding: 1.8rem; border-radius: 16px; margin-bottom: 1.8rem; display: none; position: relative; overflow: hidden; }
         body:not(.admin-mode) .admin-form { display: none !important; }
-        .admin-form::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, var(--primary-light), transparent 60%);
-            opacity: 0.08;
-            pointer-events: none;
-        }
+        .admin-form::before { content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, var(--primary-light), transparent 60%); opacity: 0.08; pointer-events: none; }
         .admin-form.show { display: block; animation: fadeIn 0.3s ease-in-out; }
-        .admin-form label {
-            font-size: 0.9rem; color: var(--primary-color);
-            font-weight: 700; display: block;
-            margin: 1rem 0 0.5rem;
-            position: relative; z-index: 1;
-        }
+        .admin-form label { font-size: 0.9rem; color: var(--primary-color); font-weight: 700; display: block; margin: 1rem 0 0.5rem; position: relative; z-index: 1; }
         .admin-form label:first-child { margin-top: 0; }
-        .admin-form input[type="text"],
-        .admin-form textarea {
-            width: 100%; padding: 0.85rem 1rem;
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: 'Vazirmatn', sans-serif;
-            outline: none;
-            background: var(--card-bg);
-            color: var(--text-color);
-            transition: 0.2s;
-            position: relative; z-index: 1;
-        }
-        .admin-form input[type="text"]:focus,
-        .admin-form textarea:focus {
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(76,175,80,0.15);
-        }
+        .admin-form input[type="text"], .admin-form textarea { width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; font-family: 'Vazirmatn', sans-serif; outline: none; background: var(--card-bg); color: var(--text-color); transition: 0.2s; position: relative; z-index: 1; }
+        .admin-form input[type="text"]:focus, .admin-form textarea:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(76,175,80,0.15); }
 
-        .file-drop {
-            display: block;
-            position: relative; z-index: 1;
-            background: var(--card-bg);
-            border: 2px dashed var(--primary-light);
-            border-radius: 12px;
-            padding: 1.4rem;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.25s;
-            margin-top: 0.3rem;
-        }
-        .file-drop:hover {
-            background: var(--primary-bg);
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
-        }
+        .file-drop { display: block; position: relative; z-index: 1; background: var(--card-bg); border: 2px dashed var(--primary-light); border-radius: 12px; padding: 1.4rem; text-align: center; cursor: pointer; transition: 0.25s; margin-top: 0.3rem; }
+        .file-drop:hover { background: var(--primary-bg); border-color: var(--primary-color); transform: translateY(-2px); }
         .file-drop input[type="file"] { display: none; }
         .file-drop .file-icon { font-size: 2.4rem; display: block; margin-bottom: 0.4rem; }
         .file-drop .file-text { color: var(--primary-color); font-weight: 700; font-size: 0.95rem; }
         .file-drop .file-sub { color: var(--muted-color); font-size: 0.8rem; margin-top: 0.3rem; }
         .file-drop.has-file { background: var(--primary-bg); border-style: solid; border-color: var(--primary-color); }
-        .file-drop .file-name {
-            font-size: 0.85rem; color: var(--primary-color);
-            font-weight: 700; margin-top: 0.5rem;
-            display: none;
-            word-break: break-all;
-        }
+        .file-drop .file-name { font-size: 0.85rem; color: var(--primary-color); font-weight: 700; margin-top: 0.5rem; display: none; word-break: break-all; }
         .file-drop.has-file .file-name { display: block; }
         .file-drop.has-file .file-text { display: none; }
 
-        .admin-form .save-btn {
-            margin-top: 1.2rem;
-            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-            color: white; border: none;
-            padding: 0.75rem 1.6rem;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-family: 'Vazirmatn', sans-serif;
-            font-size: 0.95rem;
-            transition: 0.25s;
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            position: relative; z-index: 1;
-        }
+        .admin-form .save-btn { margin-top: 1.2rem; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; padding: 0.75rem 1.6rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-family: 'Vazirmatn', sans-serif; font-size: 0.95rem; transition: 0.25s; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); position: relative; z-index: 1; }
         .admin-form .save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
 
         .del-btn { background: linear-gradient(135deg, #ff4757, #e0313f); color: white; border: none; border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer; font-size: 0.85rem; font-weight: 700; font-family: 'Vazirmatn', sans-serif; margin-right: 0.5rem; transition: transform 0.2s; }
@@ -256,50 +177,18 @@
         .admin-trigger { position: fixed; bottom: 15px; left: 15px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-color); color: white; border: none; cursor: pointer; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0.35; transition: opacity 0.3s; z-index: 50; }
         .admin-trigger:hover { opacity: 1; }
 
-        footer {
-            width: 100%;
-            margin-top: 3rem;
-            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-            color: white;
-            text-align: center;
-            padding: 2.5rem 1rem;
-            box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
-        }
+        footer { width: 100%; margin-top: 3rem; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-align: center; padding: 2.5rem 1rem; box-shadow: 0 -4px 10px rgba(0,0,0,0.15); }
         footer h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 1.2rem; }
         footer .contact-line { font-size: 1rem; font-weight: 600; line-height: 2.2; }
-        footer .contact-line a {
-            color: white; text-decoration: none;
-            background: rgba(255,255,255,0.18);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin: 0.3rem 0;
-            transition: 0.25s;
-            border: 1px solid rgba(255,255,255,0.3);
-            cursor: pointer;
-        }
+        footer .contact-line a { color: white; text-decoration: none; background: rgba(255,255,255,0.18); padding: 0.4rem 1rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; transition: 0.25s; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; }
         footer .contact-line a:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
         footer .phone { font-family: 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: embed; display: inline-block; }
 
         @media (max-width: 600px) {
             .tab-btn { font-size: 0.85rem; padding: 0.55rem 1rem; }
             header h1 { font-size: 1.7rem; }
-            header .slogan { font-size: 0.9rem; }
-            .tab-content { padding: 1.5rem; }
-            .content-title { font-size: 1.25rem; }
-            .color-dot { width: 22px; height: 22px; }
-            .podcast-item { flex-wrap: wrap; }
-            .podcast-item audio { width: 100%; }
-            .theme-toggle-header { width: 38px; height: 38px; font-size: 1.05rem; top: 0.8rem; left: 0.8rem; }
-            footer h3 { font-size: 1.1rem; }
-            footer .contact-line { font-size: 0.9rem; }
-            .header-logo { width: 180px; height: 180px; padding: 10px; }
-        }
-    </style>
-</head>
-<body class="theme-green">
+            head
+            <body class="theme-green">
     <header>
         <button class="theme-toggle-header" id="themeToggle" title="تغییر حالت روز/شب">🌙</button>
         <div class="header-logo">
@@ -324,6 +213,7 @@
             <button class="tab-btn" onclick="openTab(event, 'tabQuiz')">📝 سوالات تستی</button>
             <button class="tab-btn" onclick="openTab(event, 'tabEssay')">✍️ سوالات تشریحی</button>
             <button class="tab-btn" onclick="openTab(event, 'tabServices')">🎁 خدمات رایگان</button>
+            <button class="tab-btn" onclick="openTab(event, 'tabClass')">🎓 کلاس آنلاین</button>
         </div>
 
         <div id="tabPodcast" class="tab-content active">
@@ -378,7 +268,7 @@
             <div id="quizList"></div>
             <div id="quizPdfList"></div>
         </div>
-            <div id="tabEssay" class="tab-content">
+                <div id="tabEssay" class="tab-content">
         <h2 class="content-title">✍️ سوالات تشریحی</h2>
         <button class="add-btn admin-only" onclick="toggleForm('essayForm')">➕ افزودن سوال تشریحی</button>
         <div class="admin-form" id="essayForm">
@@ -418,6 +308,33 @@
         </div>
         <div class="gallery" id="serviceList"></div>
     </div>
+
+    <!-- ===== تب کلاس آنلاین ===== -->
+    <div id="tabClass" class="tab-content">
+        <h2 class="content-title">🎓 کلاس آنلاین</h2>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-welcome" id="chatWelcome">
+                    سلام! 👋<br>
+                    برای دریافت لینک کلاس، کافیه بنویسی:<br>
+                    <strong>«سلام لینک می‌خوام»</strong>
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="پیامت رو بنویس..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                <button onclick="sendChatMessage()">ارسال</button>
+            </div>
+        </div>
+
+        <div class="admin-link-section admin-only" id="adminLinkSection">
+            <h3>🔗 تنظیم لینک کلاس (فقط مدیر)</h3>
+            <p>لینک فعلی که به مهمان‌ها فرستاده می‌شه:</p>
+            <div class="current-link" id="currentClassLink">در حال بارگذاری...</div>
+            <p>برای تغییر لینک، فایل <code>class_link.txt</code> رو توی گیت‌هاب ویرایش کن:</p>
+            <a class="edit-gh" id="editGhLink" href="#" target="_blank">✏️ ویرایش در گیت‌هاب</a>
+        </div>
+    </div>
 </div>
 
 <footer>
@@ -441,7 +358,7 @@
 </div>
 
 <script>
-            function openTab(evt, tabName) {
+                  function openTab(evt, tabName) {
             var i, tabcontent, tablinks;
             tabcontent = document.getElementsByClassName("tab-content");
             for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
@@ -463,6 +380,7 @@
             }
         }
 
+        /* ============ تم روز/شب ============ */
         const themeToggle = document.getElementById('themeToggle');
         const root = document.documentElement;
         function applyTheme(isDark) {
@@ -477,6 +395,7 @@
             applyTheme(!root.classList.contains('dark-mode'));
         });
 
+        /* ============ رنگ تم ============ */
         const colorDots = document.querySelectorAll('.color-dot');
         function applyColor(color) {
             document.body.classList.remove('theme-green', 'theme-blue', 'theme-orange');
@@ -492,6 +411,7 @@
         if (!['green','blue','orange'].includes(savedColor)) savedColor = 'green';
         applyColor(savedColor);
 
+        /* ============ ارتباط با ما ============ */
         document.getElementById('baleLink').addEventListener('click', async (e) => {
             e.preventDefault();
             const url = 'https://ble.ir/Rastegar_Psychology';
@@ -525,6 +445,7 @@
             }, 500);
         });
 
+        /* ============ مدیر ============ */
         const ADMIN_PASSWORD = "8793";
         let isAdmin = false;
         const adminTrigger = document.getElementById('adminTrigger');
@@ -563,8 +484,10 @@
                 document.querySelectorAll('.admin-form').forEach(f => f.classList.remove('show'));
             }
             renderAll();
+            loadClassLinkInfo();
         }
 
+        /* ============ داده‌ها ============ */
         let podcasts    = JSON.parse(localStorage.getItem("rs_podcasts") || "[]");
         let quizzes     = JSON.parse(localStorage.getItem("rs_quizzes")  || "[]");
         let essays      = JSON.parse(localStorage.getItem("rs_essays")   || "[]");
@@ -572,6 +495,7 @@
         let quizPdfs    = JSON.parse(localStorage.getItem("rs_quizPdfs") || "[]");
         let essayPdfs   = JSON.parse(localStorage.getItem("rs_essayPdfs")|| "[]");
 
+        /* ============ IndexedDB برای فایل‌ها ============ */
         function openDB() {
             return new Promise((resolve, reject) => {
                 const req = indexedDB.open("rs_files_db", 1);
@@ -626,6 +550,7 @@
             document.getElementById(id).classList.toggle("show");
         }
 
+        /* ============ پادکست ============ */
         async function addPodcast() {
             const t = document.getElementById("podcastTitle").value.trim();
             const fileInput = document.getElementById("podcastFile");
@@ -677,6 +602,7 @@
             box.innerHTML = htmlParts.join("");
         }
 
+        /* ============ سوالات تستی ============ */
         function addQuiz() {
             const q = document.getElementById("quizQ").value.trim();
             const o = [1,2,3,4].map(n => document.getElementById("quizO"+n).value.trim());
@@ -717,6 +643,7 @@
             `).join("");
         }
 
+        /* ============ PDF تستی ============ */
         async function addQuizPdf() {
             const t = document.getElementById("quizPdfTitle").value.trim();
             const fileInput = document.getElementById("quizPdfFile");
@@ -765,6 +692,7 @@
             box.innerHTML = parts.join("");
         }
 
+        /* ============ سوالات تشریحی ============ */
         function addEssay() {
             const q = document.getElementById("essayQ").value.trim();
             const a = document.getElementById("essayA").value.trim();
@@ -799,6 +727,7 @@
             `).join("");
         }
 
+        /* ============ PDF تشریحی ============ */
         async function addEssayPdf() {
             const t = document.getElementById("essayPdfTitle").value.trim();
             const fileInput = document.getElementById("essayPdfFile");
@@ -847,6 +776,7 @@
             box.innerHTML = parts.join("");
         }
 
+        /* ============ خدمات رایگان ============ */
         function addService() {
             const img = document.getElementById("serviceImg").value.trim();
             if (!img) return alert("لینک تصویر را وارد کن");
@@ -865,23 +795,4 @@
                 box.innerHTML = '<p class="empty-msg" style="grid-column:1/-1">هنوز تصویری اضافه نشده 🎁</p>';
                 return;
             }
-            box.innerHTML = services.map((u, i) => `
-                <div class="img-wrap">
-                    ${isAdmin ? `<button class="del-btn" onclick="delService(${i})">حذف</button>` : ""}
-                    <img src="${u}" alt="خدمت ${i+1}" onclick="window.open('${u}','_blank')">
-                </div>
-            `).join("");
-        }
-
-        function renderAll() {
-            renderPodcasts();
-            renderQuizzes();
-            renderQuizPdfs();
-            renderEssays();
-            renderEssayPdfs();
-            renderServices();
-        }
-        renderAll();
-    </script>
-</body>
-</html>
+            box.innerHTML = services.m  
